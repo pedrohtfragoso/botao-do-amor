@@ -1,26 +1,89 @@
-@import "tailwindcss";
+/* Arquivo: src/app/globals.css */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  /* Um gradiente mais suave e claro */
+  background-image: linear-gradient(to bottom right, #fff1f2, #ffe4e6, #fecdd3);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 💖 Animação para o novo coração ACIMA do título (respiração suave) */
+@keyframes breathingHeart {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-breathingHeart {
+  animation: breathingHeart 3s infinite ease-in-out;
+}
+
+/* ❤️ Animação para o coração principal (pulsação com brilho) */
+@keyframes pulseHeart {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.3));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 12px rgba(225, 29, 72, 0.5));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.3));
+  }
+}
+
+.animate-pulseHeart {
+  animation: pulseHeart 1.5s infinite ease-in-out;
+}
+
+/* ✨ Animação de fade suave para os textos */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Forma do coração (funciona para ambos) */
+.heart {
+  width: 100%;
+  height: 100%;
+  background-color: #e11d48; /* Cor rose-600 */
+  position: relative;
+  transform: rotate(-45deg);
+}
+.heart::before,
+.heart::after {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: #e11d48;
+  border-radius: 50%;
+  position: absolute;
+}
+.heart::before {
+  top: -50%;
+  left: 0;
+}
+.heart::after {
+  left: 50%;
+  top: 0;
 }
